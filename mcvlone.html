@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modern Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#172b4c; --card:#0b1220; --muted:#9aa4b2; --accent:#0c0202; --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial; margin:0; background:linear-gradient(180deg,var(--bg),#071023 70%); color:#e6eef7; -webkit-font-smoothing:antialiased}
+    .container{max-width:var(--max-width); margin:0 auto; padding:28px}
+
+    /* Header */
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#111827,var(--accent)); display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav a{color:var(--muted); text-decoration:none; margin-left:18px; font-weight:600}
+    nav a:hover{color:#fff}
+    .cta{background:var(--accent); padding:10px 14px; border-radius:10px; color:#081026; font-weight:700; text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px; gap:28px; align-items:center; margin-top:36px}
+    .hero .eyebrow{color:var(--muted); text-transform:uppercase; letter-spacing:1.2px; font-size:12px}
+    .hero h1{font-size:40px; margin:10px 0 8px; line-height:1.02}
+    .hero p{color:var(--muted); margin:0 0 18px}
+    .hero .actions{display:flex; gap:12px}
+    .btn{background:var(--glass); padding:12px 16px; border-radius:10px; color:#fff; text-decoration:cornflowerblue; font-weight:600}
+    .btn.secondary{border:1px solid rgba(255,255,255,0.06)}
+
+    /* Showcase */
+    .showcase{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent); padding:18px; border-radius:16px; display:flex; gap:12px; align-items:center}
+    .showcase img{width:100%; border-radius:12px; object-fit:cover}
+
+    /* Products grid */
+    .products{margin-top:30px; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px}
+    .product{background:var(--card); padding:12px; border-radius:12px; transition:transform .18s ease, box-shadow .18s ease}
+    .product:hover{transform:translateY(-6px); box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .product img{width:100%; height:220px; border-radius:10px; object-fit:cover}
+    .product .meta{display:flex; justify-content:space-between; align-items:center; margin-top:10px}
+    .price{font-weight:700}
+    .muted{color:var(--muted); font-size:13px}
+
+    /* Footer / contact */
+    footer{margin-top:44px; padding:28px 0; color:var(--muted); display:flex; justify-content:space-between; align-items:center; gap:12px}
+    .socials a{margin-left:10px; color:var(--muted); text-decoration:none}
+
+    /* Modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(2,6,23,0.6); display:none; align-items:center; justify-content:center; z-index:40}
+    .modal{background:#061021; max-width:960px; width:94%; border-radius:14px; padding:18px}
+    .modal .grid{display:grid; grid-template-columns:1fr 320px; gap:18px}
+    .close{float:right; background:transparent; border:none; color:var(--muted); font-size:18px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .hero h1{font-size:32px}
+      .hero p{font-size:15px}
+      .modal .grid{grid-template-columns:1fr}
+    }
+
+
+    .moving-line {
+  display: inline-block;
+  font-size: 24px;
+  animation: moveDisappear 8s infinite;
+  }
+
+@keyframes moveDisappear {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  25% {
+    transform: translateX(100px);
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  75% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">Mv</div>
+        <div>
+          <div style="font-weight:700">McVlone</div>
+          <div class="muted" style="font-size:12px">Minimal streetwear • Ethically made</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#products">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#shop">Shop</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="eyebrow">New drop — Fall 2025</div>
+        <h1>We don’t follow trends, we create them.<br><span style="color:var(--accent)">Street-ready essentials</span></h1>
+        <p class="moving-line">Premium fabrics, purposeful design, and sustainable production. Made to wear every day.</p>
+        <div class="actions">
+          <a class="btn" href="#products">Browse Collection</a>
+          <a class="btn secondary" href="#about">Our Story</a>
+        </div>
+
+        <div style="margin-top:22px; display:flex; gap:12px">
+          <div class="showcase" style="flex:1; min-width:160px">
+            <img src="https://unorthodoxreviews.com/wp-content/uploads/2025/05/Wiziboy_20250503_130907_0000.png" alt="model">
+          </div>
+          <div class="showcase" style="width:250px; align-items:center; justify-content:center">
+            <div>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTimnSMJYzWV4m3NFpXdElFVNiRZvx7ERGh_A&s" alt="logo"> 
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <img src="https://images.unsplash.com/photo-1520975698517-4b7a4796f4d6?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc" alt="feature" style="border-radius:12px; width:100%; height:100%; object-fit:cover">
+      </div>
+    </section>
+
+    <section id="products">
+      <h2 style="margin-top:34px">Shop the collection</h2>
+      <div class="products" aria-live="polite">
+        <!-- Product 1 -->
+        <article class="product" data-id="1">
+          <img src="https://images.unsplash.com/photo-1542060748-4a95fbd1f3fa?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=001" alt="Hoodie">
+          <div class="meta">
+            <div>
+              <div style="font-weight:700">Atlas Hoodie</div>
+              <div class="muted">Soft brushed fleece</div>
+            </div>
+            <div class="price">$78</div>
+          </div>
+          <div style="margin-top:10px; display:flex; gap:8px">
+            <button class="btn" onclick="openModal(1)">Quick view</button>
+            <button class="btn secondary">Add to cart</button>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product" data-id="2">
+          <img src="https://images.unsplash.com/photo-1520975698517-4b7a4796f4d6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=002" alt="Jacket">
+          <div class="meta">
+            <div>
+              <div style="font-weight:700">Transit Jacket</div>
+              <div c
